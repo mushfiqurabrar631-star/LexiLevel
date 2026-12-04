@@ -632,7 +632,7 @@ const S8 = {
         const [kx, ky] = proj(cam, ...KALURGHAT);
         const ra = sm(t, t2 - 0.2, t2 + 0.6);
         for (let k = 0; k < 6; k++) {
-          const u = ((t - t2) * 0.45 + k / 6) % 1;
+          const u = ((((t - t2) * 0.45 + k / 6) % 1) + 1) % 1;
           if (t < t2 - 0.2) break;
           ctx.beginPath(); ctx.arc(kx, ky, 30 + u * 1300, 0, 7); ctx.strokeStyle = `rgba(208,164,92,${0.55 * ra * (1 - u)})`; ctx.lineWidth = 3; ctx.stroke();
         }
